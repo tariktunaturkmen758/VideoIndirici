@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; width: 400px; background: #1e1f22; color: #e3e3e6;
+    font: 13px/1.4 "Segoe UI", system-ui, sans-serif; }
+  section { padding: 12px 14px; border-bottom: 1px solid #2f3136; }
+  h2 { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: #9b9ca3; }
+  button { font: inherit; cursor: pointer; border: 0; border-radius: 6px; }
+  .ana { background: #4c8dff; color: #fff; font-weight: 600; padding: 6px 12px; }
+  .ana:hover { background: #6aa0ff; }
+  .ikincil { background: #2f3136; color: #e3e3e6; padding: 4px 10px; }
+  .ikincil:hover { background: #3a3d43; }
+  .bag { background: none; color: #8ab4f8; padding: 0; }
+  .ust { display: flex; gap: 8px; align-items: center; }
+  .ust .ana { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  select { font: inherit; background: #2f3136; color: #e3e3e6; border: 1px solid #3a3d43; border-radius: 6px; padding: 5px; }
+  .not { color: #9b9ca3; font-size: 12px; margin-top: 6px; }
+  ul { list-style: none; margin: 0; padding: 0; max-height: 210px; overflow: auto; }
+  li { display: flex; gap: 8px; align-items: center; padding: 5px 0; }
+  li + li { border-top: 1px solid #2a2c30; }
+  .etiket { flex: none; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: #34405a; color: #a9c5ff; }
+  .etiket.HLS { background: #3d3355; color: #cdb6ff; }
+  .etiket.DASH { background: #2f4a3d; color: #a6e3c0; }
+  .ad { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ad small { color: #9b9ca3; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; min-width: 0; font: inherit; background: #2a2c30; color: #e3e3e6; border: 1px solid #3a3d43;
+    border-radius: 6px; padding: 5px 8px; }
+  .indirme { display: block; }
+  .indirme .satir { display: flex; gap: 8px; align-items: center; }
+  .cizgi { height: 4px; margin-top: 5px; background: #2f3136; border-radius: 2px; overflow: hidden; }
+  .cizgi i { display: block; height: 100%; background: #4c8dff; }
+  .bitti .cizgi i { background: #3fb26b; }
+  .bilgi { color: #9b9ca3; font-size: 12px; white-space: pre-wrap; word-break: break-word; }
+  .hata .bilgi { color: #ff8a80; }
+  .ince { font-weight: 400; color: #6f7178; }
+  .aralik { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .aralik label { display: block; margin-bottom: 4px; color: #9b9ca3; }
+  .aralik input { width: 100%; box-sizing: border-box; margin-bottom: 4px; }
+  .aralik .bag { font-size: 12px; }
+  .aralik input.yanlis { border-color: #ff8a80; }
+  #claude { margin-top: 8px; }
+  .alt { align-items: center; gap: 12px; }
+  .alt:last-of-type { padding: 0 14px 14px; }
+  .kapat { display: flex; gap: 6px; align-items: center; color: #9b9ca3; }
+  .kapat input { flex: none; margin: 0; }
+  #aralikNot.yanlis { color: #ff8a80; }
+  .alt { display: flex; justify-content: space-between; padding: 8px 14px; }
+  form.kes { margin-top: 6px; align-items: center; }
+  form.kes input:not([type]) { width: 0; }
+  form.kes input.yanlis { border-color: #ff8a80; }
+  form.kes label { display: flex; gap: 4px; align-items: center; color: #9b9ca3; white-space: nowrap; }
+  form.kes .ana { padding: 4px 10px; }
+  .kapat input { flex: none; margin: 0; }
+  .sirada .bilgi { color: #c9b26b; }
+  .canli .bilgi { color: #ff8a80; }
+</style>
+</head>
+<body>
+  <section>
+    <div class="ust">
+      <button class="ana" id="sayfa"></button>
+      <select id="kalite" data-t-title="kalite">
+        <option value="en_iyi" data-t="enIyi" data-t-title="enIyiNot"></option>
+        <option value="en_yuksek" data-t="enYuksek" data-t-title="enYuksekNot"></option>
+        <option value="1080">1080p</option>
+        <option value="720">720p</option>
+        <option value="ses" data-t="yalnizSes"></option>
+      </select>
+    </div>
+    <div class="not" data-t="siteler"></div>
+    <button class="ikincil" id="claude" data-t="claude" data-t-title="claudeNot"></button>
+  </section>
+  <section>
+    <h2><span data-t="bolum"></span> <span class="ince" data-t="bolumNot"></span></h2>
+    <div class="aralik">
+      <div><label for="bas" data-t="baslangic"></label><input id="bas" placeholder="1:30:00">
+        <button class="bag" id="basSuAn" data-t="yeriAl" data-t-title="yeriAlNot"></button></div>
+      <div><label for="son" data-t="bitis"></label><input id="son" data-t-placeholder="son">
+        <button class="bag" id="sonSuAn" data-t="yeriAl" data-t-title="yeriAlNot"></button></div>
+    </div>
+    <div class="not" id="aralikNot"></div>
+  </section>
+  <section>
+    <h2 id="bulunanBaslik"></h2>
+    <ul id="bulunan"></ul>
+  </section>
+  <section>
+    <h2 data-t="baglanti"></h2>
+    <form id="form"><input id="link" data-t-placeholder="baglantiOrnek"><button class="ana" data-t="indir"></button></form>
+  </section>
+  <section id="indirmelerBolum" hidden>
+    <h2><span data-t="indirmeler"></span> <span class="ince" data-t="indirmelerNot"></span></h2>
+    <ul id="indirmeler"></ul>
+  </section>
+  <div class="alt"><button class="bag" id="klasor" data-t="klasor"></button><button class="bag" id="temizle" data-t="temizle" data-t-title="temizleNot"></button></div>
+  <div class="alt">
+    <label class="kapat"><input type="checkbox" id="kapat"> <span data-t="kapat"></span></label>
+    <select id="dil" data-t-title="dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="es">Español</option></select>
+  </div>
+  <script src="diller.js"></script>
+  <script src="pencere.js"></script>
+</body>
+</html>

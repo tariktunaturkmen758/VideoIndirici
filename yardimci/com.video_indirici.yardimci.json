@@ -1,0 +1,7 @@
+{
+  "name": "com.video_indirici.yardimci",
+  "description": "Video Indirici yardimci programi (yt-dlp)",
+  "path": "host.bat",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://dkdhlaekfkofcphcookndhkaemogbhce/"]
+}

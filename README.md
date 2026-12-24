@@ -1,0 +1,55 @@
+<img src="eklenti/simge.png" width="72" alt="">
+
+# Video İndirici
+
+**Türkçe** · [English](README.en.md) · [Español](README.es.md)
+
+Brave, Chrome ve Edge için video indirme eklentisi. YouTube, Instagram, X, TikTok ve [yt-dlp](https://github.com/yt-dlp/yt-dlp)'nin tanıdığı 1000'den çok siteden videoyu **sesiyle birlikte** indirir. Reklam, hesap ve izleme yok; her şey kendi bilgisayarında çalışır.
+
+<img src="docs/pencere-tr.png" width="400" alt="Eklenti penceresi: sayfayı indir, bölüm seç, bulunan videolar ve indirme sırası">
+
+## Neler yapar
+
+- **Tek düğmeyle indirir.** Sayfadaki HLS (m3u8), DASH (mpd) ve mp4 akışlarını da kendisi bulur.
+- **Hızlıdır.** YouTube, HLS ve DASH videolarını parçalara bölüp aynı anda indirir. Düz mp4'ler de hızlansın istersen `aria2c.exe`'yi `yardimci` klasörüne koy.
+- **Yalnız istediğin bölümü alır.** Örneğin 50:03 – 50:23 arası ya da son 1,5 saat.
+- **İnmiş videoyu keser.** Yeniden kodlamaz, kalite düşmez.
+- **Yarıda kalanı sürdürür.** Bağlantı koparsa kaldığı yerden devam eder.
+- **Canlı yayını kaydeder.** İstediğin anda durdurursun, o ana kadarki kısım kalır.
+- **Sıraya alır.** Hepsi bitince bilgisayarı kapatabilir.
+- **Telefona gönderir.** Android telefona kabloyla aktarır (adb gerekir).
+- **Claude'a video hazırlar.** “Claude izlesin diye indir”, videoyu 720p olarak açıklama metniyle birlikte `Videos\Claude` klasörüne kaydeder.
+- **Üç dil konuşur.** Türkçe, İngilizce ve İspanyolca; pencerenin altından değişir.
+
+## Kurulum
+
+Windows 10/11 ve [Python 3.10 ya da yenisi](https://www.python.org/downloads/) gerekir.
+
+1. [Son sürümün zip dosyasını](https://github.com/tariktunaturkmen758/VideoIndirici/releases/latest) indir ve kalıcı bir klasöre çıkar.
+2. `kur.bat` dosyasına çift tıkla. Gerekli her şeyi (yt-dlp, ffmpeg, deno) bu klasörün içine kurar.
+3. Tarayıcıda uzantılar sayfasını aç: `brave://extensions`, `chrome://extensions` ya da `edge://extensions`.
+4. **Geliştirici modu**'nu aç, **Paketlenmemiş öğe yükle**'ye bas ve `eklenti` klasörünü seç.
+
+Videolar `İndirilenler\Video` klasörüne iner. Klasörü taşırsan `kur.bat`'ı yeniden çalıştır.
+
+## Sorun olursa
+
+- **YouTube indirmiyor:** `kur.bat`'ı yeniden çalıştır. yt-dlp'yi günceller; YouTube sık değiştiği için çoğu zaman bu yeter.
+- **“Yardımcı program çalışmadı” yazıyor:** `kur.bat` çalıştırılmamış ya da klasör taşınmış.
+- **2K/4K video takılıyor:** Kaliteyi “En iyi” yap. YouTube'da 1080p'ye kadar, her bilgisayarda akıcı oynayan biçimi seçer.
+
+## Kaldırma
+
+`kaldir.bat`'ı çalıştır, eklentiyi tarayıcıdan kaldır ve klasörü sil.
+
+## Gizlilik ve izinler
+
+Eklenti hiçbir yere veri göndermez. Akışları bulmak için sekmelerdeki ağ isteklerine bakar. Giriş isteyen videolar da insin diye, YouTube dışındaki sitelerde sayfanın ve video adresinin çerezlerini yalnız kendi bilgisayarındaki yt-dlp'ye verir; bunun için yazılan geçici dosya indirme bitince silinir.
+
+## Sorumluluk
+
+Yalnız indirme hakkın olan videoları indir. Telif hakkına ve sitelerin kullanım koşullarına uymak sana aittir. DRM korumalı yayınları (Netflix vb.) indirmez.
+
+## Lisans
+
+[MIT](LICENSE) lisanslıdır. [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org) ve [Deno](https://deno.com) kullanır; bunlar kurulumda kendi lisanslarıyla indirilir.
