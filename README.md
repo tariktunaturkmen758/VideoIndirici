@@ -25,24 +25,36 @@ Brave, Chrome ve Edge için video indirme eklentisi. YouTube, Instagram, X, TikT
 
 ## Kurulum
 
-Windows 10/11 ve [Python 3.10 ya da yenisi](https://www.python.org/downloads/) gerekir.
+Windows 10/11 (64 bit) gerekir. Python kurman gerekmez, yönetici izni istemez.
+
+1. **[VideoIndirici-Kur.exe](https://github.com/tariktunaturkmen758/VideoIndirici/releases/latest/download/VideoIndirici-Kur.exe)** dosyasını indir ve çalıştır. yt-dlp, ffmpeg ve deno kurulum sırasında iner.
+2. Sonunda açılan sayfadaki adımlarla eklentiyi tarayıcıya ekle: uzantılar sayfasında **Geliştirici modu**'nu aç, **Paketlenmemiş öğe yükle**'ye bas ve gösterilen klasörü seç.
+
+Kurulum dosyası dijital imzalı olmadığı için Windows “bilinmeyen yayımcı” uyarısı gösterebilir. Dosyayı yalnız buradan indir; kaynağı [`kurulum`](kurulum) klasöründedir. Güvenmezsen aşağıdaki elle kurulumu kullan.
+
+Videolar `İndirilenler\Video` klasörüne iner.
+
+<details>
+<summary>Elle kurulum (Python 3.10 ya da yenisi gerekir)</summary>
 
 1. [Son sürümün zip dosyasını](https://github.com/tariktunaturkmen758/VideoIndirici/releases/latest) indir ve kalıcı bir klasöre çıkar.
-2. `kur.bat` dosyasına çift tıkla. Gerekli her şeyi (yt-dlp, ffmpeg, deno) bu klasörün içine kurar.
-3. Tarayıcıda uzantılar sayfasını aç: `brave://extensions`, `chrome://extensions` ya da `edge://extensions`.
-4. **Geliştirici modu**'nu aç, **Paketlenmemiş öğe yükle**'ye bas ve `eklenti` klasörünü seç.
+2. `kur.bat` dosyasına çift tıkla. Gerekli her şeyi bu klasörün içine kurar.
+3. Uzantılar sayfasında (`brave://extensions`, `chrome://extensions` ya da `edge://extensions`) **Geliştirici modu**'nu aç, **Paketlenmemiş öğe yükle**'ye bas ve `eklenti` klasörünü seç.
 
-Videolar `İndirilenler\Video` klasörüne iner. Klasörü taşırsan `kur.bat`'ı yeniden çalıştır.
+Klasörü taşırsan `kur.bat`'ı yeniden çalıştır.
+
+</details>
 
 ## Sorun olursa
 
-- **YouTube indirmiyor:** `kur.bat`'ı yeniden çalıştır. yt-dlp'yi günceller; YouTube sık değiştiği için çoğu zaman bu yeter.
-- **“Yardımcı program çalışmadı” yazıyor:** `kur.bat` çalıştırılmamış ya da klasör taşınmış.
+- **YouTube indirmiyor:** Başlat menüsünden **Video İndirici güncelle**'yi (elle kurduysan `kur.bat`'ı) çalıştır. yt-dlp'yi günceller; YouTube sık değiştiği için çoğu zaman bu yeter.
+- **“Yardımcı program çalışmadı” yazıyor:** Kurulum yapılmamış ya da klasör taşınmış. Yeniden kur.
+- **“Bu yayın korumalı (DRM)” yazıyor:** Netflix gibi şifreli yayınlar indirilemez. Platformun kendi uygulamasındaki indirme özelliğini kullan.
 - **2K/4K video takılıyor:** Kaliteyi “En iyi” yap. YouTube'da 1080p'ye kadar, her bilgisayarda akıcı oynayan biçimi seçer.
 
 ## Kaldırma
 
-`kaldir.bat`'ı çalıştır, eklentiyi tarayıcıdan kaldır ve klasörü sil.
+Windows'ta **Ayarlar › Uygulamalar**'dan Video İndirici'yi kaldır, sonra eklentiyi tarayıcıdan sil. Elle kurduysan `kaldir.bat`'ı çalıştırıp klasörü sil. İndirdiğin videolara dokunulmaz.
 
 ## Gizlilik ve izinler
 
@@ -54,4 +66,4 @@ Yalnız indirme hakkın olan videoları indir. Telif hakkına ve sitelerin kulla
 
 ## Lisans
 
-[MIT](LICENSE) lisanslıdır. [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org) ve [Deno](https://deno.com) kullanır; bunlar kurulumda kendi lisanslarıyla indirilir.
+[MIT](LICENSE) lisanslıdır. [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org) ve [Deno](https://deno.com) kullanır; bunlar kurulumda kendi lisanslarıyla indirilir. Kurulum dosyası [Python](https://www.python.org)'un taşınabilir sürümünü içerir (PSF lisansı).

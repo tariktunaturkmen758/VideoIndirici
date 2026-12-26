@@ -60,6 +60,9 @@ CEVIRI = {
     "Geçersiz bağlantı: ": {
         "en": "Invalid link: ",
         "es": "Enlace no válido: "},
+    "Bu yayın korumalı (DRM), indirilemez. Çevrimdışı izlemek için platformun kendi uygulamasındaki indirme özelliğini kullan.": {
+        "en": "This video is protected (DRM) and cannot be downloaded. To watch offline, use the download feature in the platform's own app.",
+        "es": "Este vídeo está protegido (DRM) y no se puede descargar. Para verlo sin conexión, usa la descarga de la aplicación de la plataforma."},
     "baş": {
         "en": "start",
         "es": "inicio"},

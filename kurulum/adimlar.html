@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Video İndirici</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { max-width: 640px; margin: 0 auto; padding: 64px 24px; background: #141415; color: #ededed;
+    font: 16px/24px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  header { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+  header select { margin-left: auto; }
+  h1 { margin: 40px 0 8px; font-size: 32px; line-height: 40px; font-weight: 600; }
+  p { margin: 0; color: #a9a9ae; }
+  ol { margin: 32px 0; padding: 0; list-style: none; counter-reset: a; }
+  li { position: relative; padding: 20px 0 20px 48px; border-top: 1px solid rgb(237 237 237 / 8%); counter-increment: a; }
+  li::before { content: counter(a); position: absolute; left: 0; color: #f2c14b; font-size: 20px; font-weight: 600; }
+  .kopya { display: flex; gap: 8px; margin-top: 12px; }
+  code { flex: 1; min-width: 0; padding: 8px 12px; border-radius: 8px; background: #1c1c1e; font: 14px/20px Consolas, monospace; overflow-wrap: anywhere; }
+  button, select { height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: #29292c; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+  button { flex: none; min-width: 96px; }
+  button:hover { background: #343438; }
+  :focus-visible { outline: 2px solid #f2c14b; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header><img src="eklenti/simge-48.png" width="32" height="32" alt="">Video İndirici
+  <select id="dil" aria-label="Language"><option value="tr">Türkçe</option><option value="en">English</option><option value="es">Español</option></select></header>
+<h1 id="baslik"></h1>
+<p id="alt"></p>
+<ol>
+  <li><span id="a1"></span><div class="kopya"><code id="adres"></code><button></button></div></li>
+  <li id="a2"></li>
+  <li><span id="a3"></span><div class="kopya"><code id="klasor"></code><button></button></div></li>
+  <li id="a4"></li>
+</ol>
+<p id="not"></p>
+<script>
+const M = {
+  tr: ["Son adım: eklentiyi tarayıcıya ekle", "Program kuruldu. Tarayıcılar mağaza dışındaki eklentiyi yalnız senin eklemene izin veriyor.",
+    "Bu adresi yeni bir sekmeye yapıştır:", "Geliştirici modu'nu aç.",
+    "“Paketlenmemiş öğe yükle”ye bas, açılan pencerede “Klasör” kutusuna bunu yapıştır ve “Klasör Seç”e bas:",
+    "Araç çubuğundaki yapboz simgesinden Video İndirici'yi sabitle. Artık bir video sayfasında simgeye basman yeter.",
+    "Güncellemeden sonra ekliyse yeniden ekleme: aynı sayfada Video İndirici kartındaki ↻ düğmesine bas.", "Kopyala", "Kopyalandı"],
+  en: ["Last step: add the extension to your browser", "The program is installed. Browsers only let you add an extension from outside the store yourself.",
+    "Paste this address into a new tab:", "Turn on Developer mode.",
+    "Click “Load unpacked”, paste this into the “Folder” box of the window that opens and click “Select Folder”:",
+    "Pin Video İndirici from the puzzle icon in the toolbar. From now on, just click it on any video page.",
+    "If you updated and it is already there, do not add it again: press ↻ on the Video İndirici card on the same page.", "Copy", "Copied"],
+  es: ["Último paso: añade la extensión al navegador", "El programa está instalado. Los navegadores solo permiten que tú mismo añadas extensiones de fuera de la tienda.",
+    "Pega esta dirección en una pestaña nueva:", "Activa el modo de desarrollador.",
+    "Pulsa «Cargar descomprimida», pega esto en el cuadro «Carpeta» de la ventana que se abre y pulsa «Seleccionar carpeta»:",
+    "Fija Video İndirici desde el icono del puzle de la barra. A partir de ahora basta con pulsarlo en una página de vídeo.",
+    "Si has actualizado y ya estaba añadida, no la añadas de nuevo: pulsa ↻ en la tarjeta de Video İndirici en la misma página.", "Copiar", "Copiado"],
+};
+const $ = (id) => document.getElementById(id);
+$("adres").textContent = navigator.brave ? "brave://extensions" : /Edg\//.test(navigator.userAgent) ? "edge://extensions" : "chrome://extensions";
+$("klasor").textContent = decodeURIComponent(new URL("eklenti", location.href).pathname).slice(1).replaceAll("/", "\\");
+function yaz(dil) {
+  document.documentElement.lang = $("dil").value = dil;
+  ["baslik", "alt", "a1", "a2", "a3", "a4", "not"].forEach((id, i) => { $(id).textContent = M[dil][i]; });
+  for (const b of document.querySelectorAll("button")) {
+    b.textContent = M[dil][7];
+    b.onclick = async () => {
+      const kod = b.previousElementSibling;
+      getSelection().selectAllChildren(kod);
+      document.execCommand("copy");
+      b.textContent = M[dil][8];
+    };
+  }
+}
+$("dil").onchange = () => yaz($("dil").value);
+const t = navigator.language.slice(0, 2);
+yaz(M[t] ? t : "en");
+</script>
+</body>
+</html>

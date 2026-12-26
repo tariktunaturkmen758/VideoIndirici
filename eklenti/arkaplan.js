@@ -114,6 +114,11 @@ async function cerezler(url, sayfa) {
   });
 }
 
+// Sayfanın içinde çalışır: şifreli (DRM) oynatılan video var mı?
+function korumaliMi() {
+  return [...document.querySelectorAll("video")].some((v) => v.mediaKeys);
+}
+
 // Pencereden gelen isteği sıraya koyar. Kalite, sayfa ve başlık şimdiden saklanır: "Devam et" aynısını yeniden gönderir.
 async function siraya({ url, dogrudan, basliklar = {}, sekmeId, aralik = {} }) {
   await hazir;
@@ -123,11 +128,14 @@ async function siraya({ url, dogrudan, basliklar = {}, sekmeId, aralik = {} }) {
   let { kalite = "en_iyi" } = await chrome.storage.local.get("kalite");
   const aciklama = kalite === "aciklama"; // 720p, yanında açıklama metni
   if (aciklama) kalite = "720";
+  // Korumalı oynatıcı (DRM) açık mı? İndirme olmazsa nedeni kullanıcıya söylenir. YouTube bunu korumasız videoda da açabiliyor.
+  const drm = !!sekme && !/(^|\.)youtube\.com$/.test(new URL(sekme.url || "about:blank").hostname) &&
+    (await chrome.scripting.executeScript({ target: { tabId: sekme.id, allFrames: true }, func: korumaliMi }).catch(() => [])).some((r) => r.result);
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const bolum = aralik.bas || aralik.son ? ` (${aralik.bas || t("bas")} – ${aralik.son || t("son")})` : "";
   durum.indirmeler[id] = { ad: ((dogrudan && sekme?.title) || (url === sekme?.url && sekme?.title) || url) + bolum,
     durum: "sirada", yuzde: 0, hiz: "", zaman: Date.now(),
-    istek: { url, dogrudan, kalite, basliklar, aralik, sekmeId, aciklama: aciklama && !dogrudan, baslik: sekme?.title || "", sayfa: /^https?:/.test(sekme?.url || "") ? sekme.url : "" } };
+    istek: { url, dogrudan, kalite, basliklar, aralik, sekmeId, aciklama: aciklama && !dogrudan, drm, baslik: sekme?.title || "", sayfa: /^https?:/.test(sekme?.url || "") ? sekme.url : "" } };
   await kaydet();
   sirayiYurut();
 }

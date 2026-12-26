@@ -5,6 +5,7 @@ Gelen:  {"url", "baslik", "dogrudan": bool, "kalite": "en_iyi|en_yuksek|1080|720
          "aralik": {"bas", "son"} (isteğe bağlı, ör. "-1:30:00"), "cerezler": [chrome.cookies nesneleri]}
          "kimlik": eklentinin indirme kimliği (yarım dosyalar .yarim\\<kimlik>'te durur, "Devam et" oradan sürer),
          "sayfa": videonun sayfası, "ad": önceki denemenin dosya adı (devam ederken ad değişmesin),
+         "drm": true (isteğe bağlı: sayfa korumalı oynatıcı kullanıyor; indirme olmazsa nedeni budur),
          "aciklama": true (isteğe bağlı: açıklama metni de .description dosyası olarak kaydedilir)}
         ya da   {"ac": "<indirilen dosya>"} (Gezgin'de göster), {"sil": kimlik} (yarım dosyaları sil),
                 {"kes": {"dosya", "bas", "son", "sil": bool}} (inmiş dosyadan bir bölümü kalite kaybı olmadan ayır),
@@ -219,6 +220,10 @@ def komut_kur(istek, kalite, aria2c, ek_ad=""):
 
 # ör. "[#b9adfd 8.0MiB/30MiB(26%) CN:16 DL:5.1MiB ETA:4s]"
 ARIA2_ILERLEME = re.compile(r"^\[#\w+ \S+\((\d+)%\).*?DL:([\d.]+\w+)")
+# Korumalı (DRM) yayınlar indirilmez; amaç anlaşılmaz hata yerine nedenini söylemek.
+DRM_HATASI = re.compile(r"DRM[ -]protect|use DRM protection|\[DRM\]", re.I)
+DRM_LISTE = re.compile(r'^#EXT-X-(?:SESSION-)?KEY:[^\n]*KEYFORMAT="(?!identity)', re.M)  # Widevine, PlayReady, FairPlay
+DRM_SITE = re.compile(r"https?://([\w-]+\.)*(netflix|primevideo|disneyplus|hbomax|hulu)\.com/", re.I)
 YASAK = re.compile(r"HTTP(?: Error| error|/\d(?:\.\d)?)?[: ]+(401|403|410)\b", re.I)
 
 
@@ -412,6 +417,25 @@ def getir(url, basliklar, cerez):
         return y.read().decode("utf-8", "replace"), y.geturl()
 
 
+def drm_hatasi():
+    return {"tur": "hata", "mesaj": c("Bu yayın korumalı (DRM), indirilemez. Çevrimdışı izlemek için platformun kendi uygulamasındaki "
+                                      "indirme özelliğini kullan.")}
+
+
+def korumali_hls(istek, cerez):
+    """m3u8 bağlantısı DRM'li mi? yt-dlp bazılarını fark etmeyip açılmayan bir dosya indiriyor (ölçüldü)."""
+    if not urllib.parse.urlparse(istek["url"]).path.lower().endswith(".m3u8"):
+        return False
+    try:
+        metin, taban = getir(istek["url"], istek.get("basliklar"), cerez)
+        alt = re.search(r"^#EXT-X-STREAM-INF[^\n]*\n\s*([^#\s]\S*)", metin, re.M)
+        if alt and not DRM_LISTE.search(metin):  # ana liste: anahtar satırı kalite listelerinin içindedir
+            metin, _ = getir(urljoin(taban, alt[1]), istek.get("basliklar"), cerez)
+        return bool(DRM_LISTE.search(metin))
+    except (OSError, ValueError):
+        return False  # bağlantı sorunu: asıl indirme kendi hatasını verir
+
+
 def hls_aralik(istek, kalite, bilgi, cerez):
     """HLS biçimlerini kırpıp paralel indirir, ffmpeg ile birleştirir. HLS değilse None döndürür."""
     bicimler = bilgi.get("requested_formats") or [bilgi]
@@ -431,6 +455,8 @@ def hls_aralik(istek, kalite, bilgi, cerez):
         except urllib.error.HTTPError as e:
             deneme["yasak"] = e.code in (401, 403, 410)
             return {"tur": "hata", "mesaj": c("Çalma listesi alınamadı: ") + str(e)}
+        if DRM_LISTE.search(metin):
+            return drm_hatasi()
         kirpik = kirp(metin, taban, bas, son, 0 if kalite == "ses" else PAY)
         if kirpik is None:
             return None
@@ -479,6 +505,8 @@ def hls_aralik(istek, kalite, bilgi, cerez):
 
 
 def indir(istek, cerez):
+    if korumali_hls(istek, cerez):
+        return drm_hatasi()
     kalite = istek.get("kalite") if istek.get("kalite") in BICIM else "en_iyi"
     aralik = istek.get("aralik") or {}
     ek_ad, pay = "", 0
@@ -523,6 +551,8 @@ def indir(istek, cerez):
 def israrla_indir(istek):
     """Bağlantı koparsa bekleyip, imza dolarsa (403) eklentiden yeni bağlantı alıp kaldığı yerden yeniden dener.
     Üst üste 3 deneme hiçbir şey indirmeden biterse vazgeçer."""
+    if DRM_SITE.match(istek["url"]):
+        return drm_hatasi()
     bos = 0
     while True:
         deneme.update(yasak=False, ilerledi=False)
@@ -538,6 +568,8 @@ def israrla_indir(istek):
             return sonuc if sonuc["tur"] == "bitti" else kaydi_kurtar()
         if sonuc["tur"] != "hata":
             return sonuc
+        if sonuc == drm_hatasi() or DRM_HATASI.search(sonuc["mesaj"]) or (istek.get("drm") and not deneme["ilerledi"]):
+            return drm_hatasi()
         bos = 0 if deneme["ilerledi"] else bos + 1
         if bos >= 3:
             return sonuc

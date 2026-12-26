@@ -25,24 +25,36 @@ Extensión para descargar vídeos en Brave, Chrome y Edge. Guarda vídeos **con 
 
 ## Instalación
 
-Necesitas Windows 10/11 y [Python 3.10 o posterior](https://www.python.org/downloads/).
+Necesitas Windows 10/11 (64 bits). No hace falta instalar Python ni tener permisos de administrador.
+
+1. Descarga y ejecuta **[VideoIndirici-Kur.exe](https://github.com/tariktunaturkmen758/VideoIndirici/releases/latest/download/VideoIndirici-Kur.exe)**. Durante la instalación descarga yt-dlp, ffmpeg y deno.
+2. Sigue la página que se abre al final para añadir la extensión: en la página de extensiones activa el **Modo de desarrollador**, pulsa **Cargar descomprimida** y elige la carpeta indicada.
+
+El instalador no tiene firma digital, así que Windows puede avisar de un «editor desconocido». Descárgalo solo desde aquí; su código está en la carpeta [`kurulum`](kurulum). Si lo prefieres, usa la instalación manual de abajo.
+
+Los vídeos se guardan en `Descargas\Video`.
+
+<details>
+<summary>Instalación manual (requiere Python 3.10 o posterior)</summary>
 
 1. Descarga el [zip de la última versión](https://github.com/tariktunaturkmen758/VideoIndirici/releases/latest) y descomprímelo en una carpeta permanente.
-2. Haz doble clic en `kur.bat` («instalar»). Instala todo lo necesario (yt-dlp, ffmpeg, deno) dentro de esa carpeta.
-3. Abre la página de extensiones: `brave://extensions`, `chrome://extensions` o `edge://extensions`.
-4. Activa el **Modo de desarrollador**, pulsa **Cargar descomprimida** y elige la carpeta `eklenti` («extensión»).
+2. Haz doble clic en `kur.bat` («instalar»). Instala todo lo necesario dentro de esa carpeta.
+3. En la página de extensiones (`brave://extensions`, `chrome://extensions` o `edge://extensions`) activa el **Modo de desarrollador**, pulsa **Cargar descomprimida** y elige la carpeta `eklenti` («extensión»).
 
-Los vídeos se guardan en `Descargas\Video`. Si mueves la carpeta, ejecuta `kur.bat` otra vez.
+Si mueves la carpeta, ejecuta `kur.bat` otra vez.
+
+</details>
 
 ## Si algo falla
 
-- **YouTube no descarga:** ejecuta `kur.bat` otra vez. Actualiza yt-dlp; YouTube cambia a menudo y esto suele bastar.
-- **«El programa auxiliar no se inició»:** no se ejecutó `kur.bat` o se movió la carpeta.
+- **YouTube no descarga:** ejecuta **Actualizar Video İndirici** desde el menú Inicio (o `kur.bat` si lo instalaste a mano). Actualiza yt-dlp; YouTube cambia a menudo y esto suele bastar.
+- **«El programa auxiliar no se inició»:** no está instalado o se movió la carpeta. Instálalo de nuevo.
+- **«Este vídeo está protegido (DRM)»:** los contenidos cifrados, como los de Netflix, no se pueden descargar. Usa la descarga de la aplicación de la plataforma.
 - **El vídeo 2K/4K va a tirones:** elige la calidad «Mejor». En YouTube usa un formato de hasta 1080p que se reproduce con fluidez en cualquier equipo.
 
 ## Desinstalación
 
-Ejecuta `kaldir.bat` («desinstalar»), quita la extensión del navegador y borra la carpeta.
+Quita Video İndirici en Windows desde **Configuración › Aplicaciones** y después elimina la extensión del navegador. Si lo instalaste a mano, ejecuta `kaldir.bat` («desinstalar») y borra la carpeta. Tus vídeos no se tocan.
 
 ## Privacidad y permisos
 
@@ -54,4 +66,4 @@ Descarga solo vídeos que tengas derecho a descargar. Respetar los derechos de a
 
 ## Licencia
 
-Publicada con licencia [MIT](LICENSE). Usa [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org) y [Deno](https://deno.com), que se descargan durante la instalación con sus propias licencias.
+Publicada con licencia [MIT](LICENSE). Usa [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org) y [Deno](https://deno.com), que se descargan durante la instalación con sus propias licencias. El instalador incluye la versión portátil de [Python](https://www.python.org) (licencia PSF).
