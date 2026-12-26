@@ -5,7 +5,7 @@ Gelen:  {"url", "baslik", "dogrudan": bool, "kalite": "en_iyi|en_yuksek|1080|720
          "aralik": {"bas", "son"} (isteğe bağlı, ör. "-1:30:00"), "cerezler": [chrome.cookies nesneleri]}
          "kimlik": eklentinin indirme kimliği (yarım dosyalar .yarim\\<kimlik>'te durur, "Devam et" oradan sürer),
          "sayfa": videonun sayfası, "ad": önceki denemenin dosya adı (devam ederken ad değişmesin),
-         "claude": true (isteğe bağlı: 720p, Videos\\Claude klasörüne, yanında .description metniyle)}
+         "aciklama": true (isteğe bağlı: açıklama metni de .description dosyası olarak kaydedilir)}
         ya da   {"ac": "<indirilen dosya>"} (Gezgin'de göster), {"sil": kimlik} (yarım dosyaları sil),
                 {"kes": {"dosya", "bas", "son", "sil": bool}} (inmiş dosyadan bir bölümü kalite kaybı olmadan ayır),
                 {"kapat": true} (2 dk sonra bilgisayarı kapat), {"kapatma_iptal": true},
@@ -29,7 +29,7 @@ import diller
 from diller import c
 
 KLASOR = os.path.join(os.path.expanduser("~"), "Downloads", "Video")
-CLAUDE_KLASOR = os.path.join(os.path.expanduser("~"), "Videos", "Claude")  # "Claude için indir" düğmesi
+ESKI_KLASOR = os.path.join(os.path.expanduser("~"), "Videos", "Claude")  # 2.x'in ikinci klasörü; listede duran dosyalar açılabilsin
 YARIM = os.path.join(KLASOR, ".yarim")  # indirme kimliği başına yarım dosyalar
 BURASI = os.path.dirname(os.path.abspath(__file__))
 BICIM = {
@@ -54,13 +54,9 @@ YOUTUBE_BICIM = {
 YOUTUBE = re.compile(r"https?://([\w-]+\.)*(youtube\.com|youtu\.be|youtube-nocookie\.com)/", re.I)
 
 
-def hedef_klasor(istek):
-    return CLAUDE_KLASOR if istek.get("claude") else KLASOR
-
-
 def indirilen_mi(yol):
     """Yalnız indirme klasörlerindeki dosyalara dokunulur."""
-    return os.path.dirname(yol) in (KLASOR, CLAUDE_KLASOR) and os.path.isfile(yol)
+    return os.path.dirname(yol) in (KLASOR, ESKI_KLASOR) and os.path.isfile(yol)
 
 
 GIRIS = [sys.stdin.buffer]  # eklentiden gelen mesajlar
@@ -207,14 +203,13 @@ def ad_sablonu(ad):
 def komut_kur(istek, kalite, aria2c, ek_ad=""):
     sablon = ad_sablonu(istek["ad"]) if istek.get("ad") else (
         (dosya_adi(istek.get("baslik")).replace("%", "%%") + " [%(id)s]" if istek.get("dogrudan")
-         else "%(extractor_key)s - %(title).80B [%(id)s]" if istek.get("claude")
          else "%(title).120B [%(id)s]") + (" " + ek_ad if ek_ad else "") + ".%(ext)s")
     k = yt_dlp_ortak(istek, kalite) + ["--no-mtime", "--ffmpeg-location", ffmpeg_bul(),
-                                        "-P", hedef_klasor(istek), "-P", "temp:" + yarim_klasoru(istek), "-o", sablon,
+                                        "-P", KLASOR, "-P", "temp:" + yarim_klasoru(istek), "-o", sablon,
                                         "--concurrent-fragments", "16"] + ILERLEME + PARCA_AYARI
     k += ["--print", "before_dl:AD %(filename)s"] + CANLI  # ilk denemenin adı; devam ederken aynı ad kullanılır
     k += ["-x", "--audio-format", "mp3"] if kalite == "ses" else ["--merge-output-format", "mp4"]
-    if istek.get("claude"):
+    if istek.get("aciklama"):
         k += ["--write-description"]
     if aria2c:
         k += ["--downloader", f"http:{aria2c}",
@@ -263,10 +258,10 @@ def kaydi_kurtar():
         return {"tur": "hata", "mesaj": c("Kayıttan hiçbir şey inmedi.")}
     yaz({"tur": "ilerleme", "yuzde": "", "hiz": c("kayıt kaydediliyor…")})
     ad = ISTEK.get("ad") or "canli kayit"
-    hedef = os.path.join(hedef_klasor(ISTEK), ad + ".mp4")
+    hedef = os.path.join(KLASOR, ad + ".mp4")
     n = 2
     while os.path.exists(hedef):
-        hedef, n = os.path.join(hedef_klasor(ISTEK), f"{ad} ({n}).mp4"), n + 1
+        hedef, n = os.path.join(KLASOR, f"{ad} ({n}).mp4"), n + 1
     k = [ffmpeg_bul(), "-y", "-hide_banner", "-loglevel", "error"]
     for p in parcalar:
         k += ["-i", p]
@@ -461,7 +456,7 @@ def hls_aralik(istek, kalite, bilgi, cerez):
             return {"tur": "hata", "mesaj": "\n".join(satirlar)[-800:] or c("yt-dlp çıkış kodu ") + str(kod)}
         parcalar.append(dosya)
 
-    hedef = os.path.join(hedef_klasor(istek), ad + (".mp3" if kalite == "ses" else ".mp4"))
+    hedef = os.path.join(KLASOR, ad + (".mp3" if kalite == "ses" else ".mp4"))
     k = [ffmpeg_bul(), "-y", "-hide_banner", "-loglevel", "error"]
     # Görüntü ve ses listelerinin parça sınırları farklıdır; ffmpeg her girdiyi sıfırdan başlatır.
     # Aradaki fark geri eklenmezse ses birkaç saniyeye kadar kayar.
@@ -714,7 +709,7 @@ def main():
     except ValueError:
         yaz({"tur": "hata", "mesaj": c("Zaman anlaşılamadı. Örnek: 1:30:00 ya da sondan saymak için -40:00")})
         return
-    os.makedirs(hedef_klasor(istek), exist_ok=True)
+    os.makedirs(KLASOR, exist_ok=True)
     if os.name == "nt":  # indirme sürerken bilgisayar uyumasın (süreç bitince kendiliğinden kalkar)
         import ctypes
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)  # ES_CONTINUOUS | ES_SYSTEM_REQUIRED

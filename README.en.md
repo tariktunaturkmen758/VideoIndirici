@@ -8,6 +8,8 @@ A video downloader extension for Brave, Chrome and Edge. It saves videos **with 
 
 <img src="docs/pencere-en.png" width="400" alt="The extension window: download the page, choose a section, videos found and the download queue">
 
+<sub>Thumbnail: Big Buck Bunny, © Blender Foundation, CC BY 3.0</sub>
+
 ## What it does
 
 - **Downloads with one button.** It also finds HLS (m3u8), DASH (mpd) and mp4 streams on the page.
@@ -18,7 +20,7 @@ A video downloader extension for Brave, Chrome and Edge. It saves videos **with 
 - **Records live streams.** Stop whenever you like and keep what was recorded.
 - **Queues downloads.** It can shut the computer down when everything is done.
 - **Sends to your phone.** Copies to an Android phone over a cable (needs adb).
-- **Prepares videos for Claude.** “Download for Claude to watch” saves a 720p copy with its description text to `Videos\Claude`.
+- **Keeps the description too.** The “720p + description” option saves the video's description text next to it as a separate file.
 - **Speaks three languages.** Turkish, English and Spanish; switch at the bottom of the window.
 
 ## Installation
@@ -44,7 +46,7 @@ Run `kaldir.bat` (“uninstall”), remove the extension from the browser and de
 
 ## Privacy and permissions
 
-The extension does not send your data anywhere. It looks at network requests in your tabs to find video streams. So that videos behind a login also work, on every site except YouTube it passes the cookies of the page and the video address only to yt-dlp on your own computer; the temporary file used for this is deleted when the download ends.
+The extension does not send your data anywhere. The thumbnail in the window is loaded from the address given by the open page (`i.ytimg.com` on YouTube). It looks at network requests in your tabs to find video streams. So that videos behind a login also work, on every site except YouTube it passes the cookies of the page and the video address only to yt-dlp on your own computer; the temporary file used for this is deleted when the download ends.
 
 ## Responsibility
 

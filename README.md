@@ -8,6 +8,8 @@ Brave, Chrome ve Edge için video indirme eklentisi. YouTube, Instagram, X, TikT
 
 <img src="docs/pencere-tr.png" width="400" alt="Eklenti penceresi: sayfayı indir, bölüm seç, bulunan videolar ve indirme sırası">
 
+<sub>Kapak: Big Buck Bunny, © Blender Foundation, CC BY 3.0</sub>
+
 ## Neler yapar
 
 - **Tek düğmeyle indirir.** Sayfadaki HLS (m3u8), DASH (mpd) ve mp4 akışlarını da kendisi bulur.
@@ -18,7 +20,7 @@ Brave, Chrome ve Edge için video indirme eklentisi. YouTube, Instagram, X, TikT
 - **Canlı yayını kaydeder.** İstediğin anda durdurursun, o ana kadarki kısım kalır.
 - **Sıraya alır.** Hepsi bitince bilgisayarı kapatabilir.
 - **Telefona gönderir.** Android telefona kabloyla aktarır (adb gerekir).
-- **Claude'a video hazırlar.** “Claude izlesin diye indir”, videoyu 720p olarak açıklama metniyle birlikte `Videos\Claude` klasörüne kaydeder.
+- **Açıklamayı da saklar.** “720p + açıklama” seçeneği, videonun açıklama metnini yanına ayrı bir dosya olarak kaydeder.
 - **Üç dil konuşur.** Türkçe, İngilizce ve İspanyolca; pencerenin altından değişir.
 
 ## Kurulum
@@ -44,7 +46,7 @@ Videolar `İndirilenler\Video` klasörüne iner. Klasörü taşırsan `kur.bat`'
 
 ## Gizlilik ve izinler
 
-Eklenti hiçbir yere veri göndermez. Akışları bulmak için sekmelerdeki ağ isteklerine bakar. Giriş isteyen videolar da insin diye, YouTube dışındaki sitelerde sayfanın ve video adresinin çerezlerini yalnız kendi bilgisayarındaki yt-dlp'ye verir; bunun için yazılan geçici dosya indirme bitince silinir.
+Eklenti hiçbir yere veri göndermez. Penceredeki kapak resmi, açık sayfanın verdiği adresten (YouTube'da `i.ytimg.com`) yüklenir. Akışları bulmak için sekmelerdeki ağ isteklerine bakar. Giriş isteyen videolar da insin diye, YouTube dışındaki sitelerde sayfanın ve video adresinin çerezlerini yalnız kendi bilgisayarındaki yt-dlp'ye verir; bunun için yazılan geçici dosya indirme bitince silinir.
 
 ## Sorumluluk
 

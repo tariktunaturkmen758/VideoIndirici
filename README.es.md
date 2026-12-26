@@ -8,6 +8,8 @@ Extensión para descargar vídeos en Brave, Chrome y Edge. Guarda vídeos **con 
 
 <img src="docs/pencere-es.png" width="400" alt="Ventana de la extensión: descargar la página, elegir un fragmento, vídeos encontrados y cola de descargas">
 
+<sub>Miniatura: Big Buck Bunny, © Blender Foundation, CC BY 3.0</sub>
+
 ## Qué hace
 
 - **Descarga con un solo botón.** También encuentra los flujos HLS (m3u8), DASH (mpd) y mp4 de la página.
@@ -18,7 +20,7 @@ Extensión para descargar vídeos en Brave, Chrome y Edge. Guarda vídeos **con 
 - **Graba directos.** Detén la grabación cuando quieras y conserva lo grabado.
 - **Pone las descargas en cola.** Puede apagar el equipo al terminar todo.
 - **Envía al móvil.** Copia a un móvil Android por cable (requiere adb).
-- **Prepara vídeos para Claude.** «Descargar para que lo vea Claude» guarda una copia en 720p con el texto de la descripción en `Videos\Claude`.
+- **También guarda la descripción.** La opción «720p + descripción» guarda el texto de la descripción en un archivo aparte.
 - **Habla tres idiomas.** Turco, inglés y español; se cambia en la parte inferior de la ventana.
 
 ## Instalación
@@ -44,7 +46,7 @@ Ejecuta `kaldir.bat` («desinstalar»), quita la extensión del navegador y borr
 
 ## Privacidad y permisos
 
-La extensión no envía tus datos a ningún sitio. Observa las peticiones de red de tus pestañas para encontrar los vídeos. Para que también funcionen los vídeos que piden iniciar sesión, en todos los sitios excepto YouTube pasa las cookies de la página y de la dirección del vídeo solo a yt-dlp en tu propio equipo; el archivo temporal que usa para ello se borra al terminar la descarga.
+La extensión no envía tus datos a ningún sitio. La miniatura de la ventana se carga desde la dirección que da la página abierta (`i.ytimg.com` en YouTube). Observa las peticiones de red de tus pestañas para encontrar los vídeos. Para que también funcionen los vídeos que piden iniciar sesión, en todos los sitios excepto YouTube pasa las cookies de la página y de la dirección del vídeo solo a yt-dlp en tu propio equipo; el archivo temporal que usa para ello se borra al terminar la descarga.
 
 ## Responsabilidad
 

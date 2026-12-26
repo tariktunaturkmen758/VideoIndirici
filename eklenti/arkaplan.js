@@ -115,18 +115,19 @@ async function cerezler(url, sayfa) {
 }
 
 // Pencereden gelen isteği sıraya koyar. Kalite, sayfa ve başlık şimdiden saklanır: "Devam et" aynısını yeniden gönderir.
-async function siraya({ url, dogrudan, basliklar = {}, sekmeId, aralik = {}, claude = false }) {
+async function siraya({ url, dogrudan, basliklar = {}, sekmeId, aralik = {} }) {
   await hazir;
   const sekme = sekmeId != null ? await chrome.tabs.get(sekmeId).catch(() => null) : null;
   basliklar = { ...basliklar };
   if (dogrudan && !basliklar.Referer && sekme?.url) basliklar.Referer = sekme.url;
   let { kalite = "en_iyi" } = await chrome.storage.local.get("kalite");
-  if (claude) kalite = "720"; // Claude'un izlemesi için yeterli; Videos\Claude klasörüne iner
+  const aciklama = kalite === "aciklama"; // 720p, yanında açıklama metni
+  if (aciklama) kalite = "720";
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const bolum = aralik.bas || aralik.son ? ` (${aralik.bas || t("bas")} – ${aralik.son || t("son")})` : "";
   durum.indirmeler[id] = { ad: ((dogrudan && sekme?.title) || (url === sekme?.url && sekme?.title) || url) + bolum,
     durum: "sirada", yuzde: 0, hiz: "", zaman: Date.now(),
-    istek: { url, dogrudan, kalite, basliklar, aralik, sekmeId, claude, baslik: sekme?.title || "", sayfa: /^https?:/.test(sekme?.url || "") ? sekme.url : "" } };
+    istek: { url, dogrudan, kalite, basliklar, aralik, sekmeId, aciklama: aciklama && !dogrudan, baslik: sekme?.title || "", sayfa: /^https?:/.test(sekme?.url || "") ? sekme.url : "" } };
   await kaydet();
   sirayiYurut();
 }
@@ -322,8 +323,9 @@ chrome.runtime.onMessage.addListener(async (m) => {
 });
 
 hazir.then(() => { kaydet(); sirayiYurut(); }); // tarayıcı açılınca sıradakiler kaldığı yerden sürer
-// Arka plan 30 sn boşta kalınca kapanır, eklentinin süreci de gider; bilgisayar yüklüyken düğmeye basınca pencere yeni
-// sürecin açılmasını saniyelerce bekliyor. Küçük bir API çağrısı süreci hazır tutar (~30-40 MB bellek).
-setInterval(() => chrome.runtime.getPlatformInfo(), 20000);
+// Tarayıcı, açık sayfası olmayan eklentinin sürecini "boşta" önceliğine düşürür; işlemci başka programlarla doluyken
+// pencere 10-20 sn açılmaz. Gizli boş sayfa süreci normal öncelikte tutar (varsa createDocument hata verir, sorun değil).
+chrome.offscreen?.createDocument({ url: "gizli.html", reasons: ["WORKERS"], justification: "Keeps the popup fast under CPU load" })
+  .catch(() => {});
 // "Hepsi bitince kapat" bir oturumluk: günler sonra yapılan bir indirme bilgisayarı kapatmasın.
 chrome.runtime.onStartup.addListener(() => chrome.storage.local.set({ kapat: false }));

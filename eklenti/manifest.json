@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_ad__",
-  "version": "2.2",
+  "version": "3.0",
   "description": "__MSG_aciklama__",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA01WNMvsgsYiMukIUNDVD01hP5SG/MMYfk3X4CgBrRtzoho2TdN+vYloVemMIGVFVHePIABRvgxabvhiFGp9ivkg2U1kY+73zYB5/q1/DbvO7g1g+/W4MjG7gc9ZxukCZyKixvOuygi78bmWs0L3/Le1enW+x9lN9CGZKlZCBixkfwKGeuJnp12Wdtl9g/rP7nZIVDprfcBxgdOqtOU4qUA2Zbh1FhHHCjIj7ifr94h8fOisyjk+eRlW5XCLIsFoevIuRH0aeW5gQUBHCObfuEqWnGDkV/XO+/JSdFJpZ5m5l11Auunj4N4fDNMgm6yQppr7Y2K+n+YdK3RfzstDsPwIDAQAB",
   "permissions": [
@@ -11,7 +11,8 @@
     "cookies",
     "storage",
     "tabs",
-    "notifications"
+    "notifications",
+    "offscreen"
   ],
   "host_permissions": [
     "<all_urls>"
@@ -24,6 +25,9 @@
     "default_popup": "pencere.html"
   },
   "icons": {
+    "16": "simge-16.png",
+    "32": "simge-32.png",
+    "48": "simge-48.png",
     "128": "simge.png"
   },
   "default_locale": "en"
